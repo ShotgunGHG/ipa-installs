@@ -1,0 +1,32 @@
+name: Register device
+
+on:
+  workflow_dispatch:
+    inputs:
+      udid:
+        description: "UDID of the iPhone or iPad"
+        required: true
+      name:
+        description: "A name for the device (e.g. My iPhone)"
+        required: false
+        default: "iPhone"
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Register device
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          UDID: ${{ inputs.udid }}
+          DEVNAME: ${{ inputs.name }}
+        run: |
+          set -euo pipefail
+          python3 scripts/asc.py register "$UDID" "$DEVNAME"
+          echo "The next 'Sign IPA' run will include this device (once Apple shows it as enabled)."
