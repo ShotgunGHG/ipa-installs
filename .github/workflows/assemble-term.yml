@@ -1,0 +1,30 @@
+name: Assemble Terminus input IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          base64 -d staging/Terminus.ipa.b64 > incoming/Terminus.ipa
+          echo "3fc7ae634d6d4d693aa90dbdc3a650f9d1cfe519d9842d068489fba1ba8a18ab  incoming/Terminus.ipa" | sha256sum -c -
+          unzip -tq incoming/Terminus.ipa >/dev/null
+          ls -la incoming
+      - name: Commit assembled IPA
+        run: |
+          set -euo pipefail
+          git config user.name "ipa-installer"
+          git config user.email "ipa-installer@users.noreply.github.com"
+          git rm -q staging/Terminus.ipa.b64
+          git add incoming/Terminus.ipa
+          git commit -q -m "Assemble Terminus input IPA into incoming/ (temporary)"
+          git push -q origin HEAD:main
