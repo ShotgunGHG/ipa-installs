@@ -1,0 +1,30 @@
+name: Assemble Demo input IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          base64 -d staging/Demo.ipa.b64 > incoming/Demo.ipa
+          echo "ffcb2a21b463e896f9baa1dc365fd3e23cdfd47cad97878fc542ffd41fd07547  incoming/Demo.ipa" | sha256sum -c -
+          unzip -tq incoming/Demo.ipa >/dev/null
+          ls -la incoming
+      - name: Commit assembled IPA
+        run: |
+          set -euo pipefail
+          git config user.name "ipa-installer"
+          git config user.email "ipa-installer@users.noreply.github.com"
+          git rm -q staging/Demo.ipa.b64
+          git add incoming/Demo.ipa
+          git commit -q -m "Assemble Demo input IPA into incoming/ (temporary)"
+          git push -q origin HEAD:main
