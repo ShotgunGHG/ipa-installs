@@ -1,0 +1,27 @@
+name: assemble-regitela
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble IPA from staged base64 parts
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          cat staging/regitela/part-* > /tmp/regitela.b64
+          base64 -d /tmp/regitela.b64 > incoming/Regitela.ipa
+          echo "Assembled size: $(stat -c%s incoming/Regitela.ipa)"
+          echo "4e488833a9112b06a2ae6e0360063aa1e72090c635debc3e0b18eb6d5ce3909c  incoming/Regitela.ipa" | sha256sum -c -
+      - name: Remove staging and commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm -r staging/regitela
+          git add incoming/Regitela.ipa
+          git commit -m "assemble Regitela.ipa from staged parts"
+          git push
