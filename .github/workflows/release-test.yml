@@ -10,9 +10,6 @@ jobs:
   rel:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          set -euo pipefail
-          gh release create content-type-test --prerelease --title "content type test" --notes "temporary test" apps/com.Shotgun.SipLog-20270101-190356/manifest.plist apps/com.Shotgun.SipLog-20270101-190356/com.Shotgun.SipLog.ipa index.html
+      - run: gh release delete content-type-test --yes --cleanup-tag
         env:
           GH_TOKEN: ${{ github.token }}
