@@ -37,7 +37,12 @@ if info.get("icon"):
         open(os.path.join(outdir, "icon.png"), "wb").write(data)
         if b"CgBI" in data[:40]:
             import subprocess
-            subprocess.run(["python3", "scripts/cgbi_to_png.py", os.path.join(outdir, "icon.png"), os.path.join(outdir, "icon.png")], check=False)
+            try:
+                import PIL  # noqa: F401
+            except ImportError:
+                subprocess.run(["python3", "-m", "pip", "install", "-q", "--disable-pip-version-check", "pillow"], check=False)
+            rc = subprocess.run(["python3", "scripts/cgbi_to_png.py", os.path.join(outdir, "icon.png"), os.path.join(outdir, "icon.png")]).returncode
+            print("Icon converted from Apple CgBI format:", rc == 0)
         icon_url = base + "/icon.png"
     except Exception:
         pass
