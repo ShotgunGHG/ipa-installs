@@ -1,0 +1,30 @@
+name: Assemble F0nt input IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          cat $(ls staging/f0nt/part-* | sort) | base64 -d > incoming/F0nt.ipa
+          echo "c8fd6bd84bddf094260d981ca8884ea28214ae8ee04de9a44d8348683ab77f51  incoming/F0nt.ipa" | sha256sum -c -
+          unzip -tq incoming/F0nt.ipa >/dev/null
+          ls -la incoming
+      - name: Commit assembled IPA
+        run: |
+          set -euo pipefail
+          git config user.name "ipa-installer"
+          git config user.email "ipa-installer@users.noreply.github.com"
+          git rm -rq staging/f0nt
+          git add incoming/F0nt.ipa
+          git commit -q -m "Assemble F0nt input IPA into incoming/ (temporary)"
+          git push -q origin HEAD:main
