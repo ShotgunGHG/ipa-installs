@@ -19,25 +19,6 @@
   ]
  },
  {
-  "name": "Demo",
-  "bundle_id": "com.forcequit.demo",
-  "version": "1.0",
-  "build": "1",
-  "signed_at": "2027-01-01 20:09 UTC",
-  "dir": "com.forcequit.demo-20270101-200920",
-  "ipa": "com.forcequit.demo.ipa",
-  "icon": true,
-  "size_mb": 1.3,
-  "profile_expires": "2028-01-01T18:49:57Z",
-  "devices": [
-   "Iphone 15 von Markus",
-   "iphone von Markus",
-   "Markus Iphone",
-   "Twitch Shotgun_GHG",
-   "iphone Markus"
-  ]
- },
- {
   "name": "SipLog",
   "bundle_id": "com.Shotgun.SipLog",
   "version": "1.51",
