@@ -1,0 +1,29 @@
+name: Remove old Demo build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reindex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove old build and reindex
+        env:
+          OLD: com.forcequit.demo-20270101-200920
+        run: |
+          set -euo pipefail
+          rm -rf "apps/$OLD"
+          python3 -c 'import json,os; OLD=os.environ["OLD"]; apps=[a for a in json.load(open("apps.json")) if a.get("dir")!=OLD]; json.dump(apps,open("apps.json","w"),indent=1,ensure_ascii=False); print("apps.json entries:",len(apps))'
+          python3 scripts/make_index.py .
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "ipa-installer"
+          git config user.email "ipa-installer@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Remove old Demo build (20270101-200920), reindex"
+          git push -q origin HEAD:main
