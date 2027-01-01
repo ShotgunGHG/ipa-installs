@@ -1,5 +1,24 @@
 [
  {
+  "name": "ePhone",
+  "bundle_id": "com.ephone.app",
+  "version": "2.2.15",
+  "build": "82",
+  "signed_at": "2027-01-01 23:20 UTC",
+  "dir": "com.ephone.app-20270101-232048",
+  "ipa": "com.ephone.app.ipa",
+  "icon": true,
+  "size_mb": 84.9,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
   "name": "Appwright",
   "bundle_id": "studio.blackpaw.appwright",
   "version": "1.0",
