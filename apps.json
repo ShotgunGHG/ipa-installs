@@ -4,6 +4,25 @@
   "bundle_id": "com.Shotgun.SipLog",
   "version": "1.51",
   "build": "4",
+  "signed_at": "2027-01-01 19:57 UTC",
+  "dir": "com.Shotgun.SipLog-20270101-195711",
+  "ipa": "com.Shotgun.SipLog.ipa",
+  "icon": true,
+  "size_mb": 37.8,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
+  "name": "SipLog",
+  "bundle_id": "com.Shotgun.SipLog",
+  "version": "1.51",
+  "build": "4",
   "signed_at": "2027-01-01 19:03 UTC",
   "dir": "com.Shotgun.SipLog-20270101-190356",
   "ipa": "com.Shotgun.SipLog.ipa",
