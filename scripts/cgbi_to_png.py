@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import sys
 # Convert an Apple CgBI PNG to a standard PNG (needs Pillow). Usage: cgbi_to_png.py in.png out.png
+import struct, zlib, sys
 from PIL import Image
 d = open(sys.argv[1], "rb").read()
 pos = 8; idat = b""; w = h = None; ct = None
