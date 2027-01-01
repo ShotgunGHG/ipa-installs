@@ -35,6 +35,9 @@ if info.get("icon"):
     try:
         data = zipfile.ZipFile("work/signed.ipa").read(info["icon"])
         open(os.path.join(outdir, "icon.png"), "wb").write(data)
+        if b"CgBI" in data[:40]:
+            import subprocess
+            subprocess.run(["python3", "scripts/cgbi_to_png.py", os.path.join(outdir, "icon.png"), os.path.join(outdir, "icon.png")], check=False)
         icon_url = base + "/icon.png"
     except Exception:
         pass
