@@ -1,0 +1,16 @@
+{
+ "name": "ShotgunGHG",
+ "description": "Tweaks for jinsb.",
+ "packages": [
+  {
+   "id": "com.shotgunghg.iconrenamer",
+   "name": "IconRenamer Fix",
+   "version": "1.0",
+   "author": "ShotgunGHG",
+   "description": "Gives home screen app icons your own names. Fixed version: also hooks the name sources iOS 27 uses for icon labels and redraws the labels after a change.",
+   "section": "Home Screen",
+   "file": "packages/com.shotgunghg.iconrenamer-1.0.json",
+   "sha256": "124e5b1aa719853cb7de265f7f48f10d5c9c4903170111631723c74c2aa1729a"
+  }
+ ]
+}
