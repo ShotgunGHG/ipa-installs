@@ -1,0 +1,19 @@
+name: assemble-jinsb
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p incoming
+          cat $(ls staging/jinsb/part-* | sort) | base64 -d > incoming/jinsb.ipa
+          echo "b9745340e27287ef60cd2ee33fe0049e6d7ce77d8aedac6798bd087a0dce7824  incoming/jinsb.ipa" | sha256sum -c
+          git rm -rq staging/jinsb
+          git add incoming/jinsb.ipa
+          git config user.name "ipa-installer"
+          git config user.email "ipa-installer@users.noreply.github.com"
+          git commit -qm "assemble jinsb.ipa from staged parts"
+          git push -q
