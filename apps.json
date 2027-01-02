@@ -1,5 +1,25 @@
 [
  {
+  "name": "jinsb",
+  "bundle_id": "com.34306.jinsb",
+  "version": "2.6.0",
+  "build": "1",
+  "signed_at": "2027-01-02 01:15 UTC",
+  "dir": "com.34306.jinsb-20270102-011506",
+  "ipa": "com.34306.jinsb.ipa",
+  "icon": true,
+  "size_mb": 4.0,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Mama iPhone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
   "name": "Terminus",
   "bundle_id": "com.forcequit.demo",
   "version": "1.0",
