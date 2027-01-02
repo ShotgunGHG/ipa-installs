@@ -1,5 +1,25 @@
 [
  {
+  "name": "SipLog",
+  "bundle_id": "com.Shotgun.SipLog",
+  "version": "1.51",
+  "build": "4",
+  "signed_at": "2027-01-02 00:23 UTC",
+  "dir": "com.Shotgun.SipLog-20270102-002335",
+  "ipa": "com.Shotgun.SipLog.ipa",
+  "icon": true,
+  "size_mb": 37.8,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Mama iPhone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
   "name": "Regitela",
   "bundle_id": "com.ichitaso.regitela",
   "version": "1.2.0",
