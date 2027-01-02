@@ -1,5 +1,25 @@
 [
  {
+  "name": "Atlas Launcher",
+  "bundle_id": "net.atlasclient.ios.atlaspe",
+  "version": "3.2.1",
+  "build": "23",
+  "signed_at": "2027-01-02 00:29 UTC",
+  "dir": "net.atlasclient.ios.atlaspe-20270102-002946",
+  "ipa": "net.atlasclient.ios.atlaspe.ipa",
+  "icon": true,
+  "size_mb": 23.4,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Mama iPhone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
   "name": "Appwright",
   "bundle_id": "studio.blackpaw.appwright",
   "version": "1.0",
