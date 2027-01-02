@@ -4,6 +4,26 @@
   "bundle_id": "com.ichitaso.regitela",
   "version": "1.2.0",
   "build": "1",
+  "signed_at": "2027-01-02 00:22 UTC",
+  "dir": "com.ichitaso.regitela-20270102-002245",
+  "ipa": "com.ichitaso.regitela.ipa",
+  "icon": true,
+  "size_mb": 4.0,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Mama iPhone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
+  "name": "Regitela",
+  "bundle_id": "com.ichitaso.regitela",
+  "version": "1.2.0",
+  "build": "1",
   "signed_at": "2027-01-01 23:46 UTC",
   "dir": "com.ichitaso.regitela-20270101-234606",
   "ipa": "com.ichitaso.regitela.ipa",
