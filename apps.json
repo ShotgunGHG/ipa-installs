@@ -1,5 +1,25 @@
 [
  {
+  "name": "Terminus",
+  "bundle_id": "com.forcequit.demo",
+  "version": "1.0",
+  "build": "1",
+  "signed_at": "2027-01-02 00:33 UTC",
+  "dir": "com.forcequit.demo-20270102-003330",
+  "ipa": "com.forcequit.demo.ipa",
+  "icon": true,
+  "size_mb": 1.2,
+  "profile_expires": "2028-01-01T18:49:57Z",
+  "devices": [
+   "Iphone 15 von Markus",
+   "iphone von Markus",
+   "Markus Iphone",
+   "Mama iPhone",
+   "Twitch Shotgun_GHG",
+   "iphone Markus"
+  ]
+ },
+ {
   "name": "F0nt",
   "bundle_id": "com.yangjiii.f0nt",
   "version": "1.0",
